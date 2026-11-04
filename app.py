@@ -123,7 +123,10 @@ def pick_sample() -> None:
     if s:
         ss.doc = s.text
         pre = ss.precomputed.get(precomputed.text_key(s.text))
-        show_result(pre) if pre else run_analysis()
+        if pre:
+            show_result(pre)
+        else:
+            run_analysis()
 
 
 # ---------- 입력 ----------
